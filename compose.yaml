@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    working_dir: /workspace/app
+    ports:
+      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:5173:5173"
+    environment:
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: 8000
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - .:/workspace
+      - cargo-registry:/usr/local/cargo/registry
+      - cargo-git:/usr/local/cargo/git
+      - cargo-build:/usr/local/cargo/build
+    command: laravel dev
+
+volumes:
+  cargo-registry:
+  cargo-git:
+  cargo-build:
