@@ -17,6 +17,18 @@ pub async fn check(Params(id): Params<u64>) -> Result<Page> {
                 inertia::render("Lesson", props! { lessonResult => format!("{:.1}", result) })
             )
         },
+        2 => {
+            let kg_need: f32 = 25.0;
+            let water: f32 = 85.0;
+            let water_need: f32 = 5.0;
+
+            // x = 0.95 * 25 / 0.15
+            let result: f32 = ((100.0 - water_need) / 100.0) * kg_need / ((100.0 - water) / 100.0);
+
+            Ok(
+                inertia::render("Lesson", props! { lessonResult => format!("{:.3}", result) })
+            )
+        },
         _ => Err(laravel::abort(404)),
     }
 }
